@@ -1,12 +1,18 @@
-provider "aws" {
-  region = var.region
+terraform {
+  required_providers {
+    aws = {
+      version = "3.76.1"
+    }
+    vault = {
+      version = "5.14.0"
+    }
+  }
+
+  backend "s3" {}
 }
 
-terraform {
-  backend "s3" {}
-  required_providers {
-    aws = ">= 3.55, < 4.0"
-  }
+provider "aws" {
+  region = var.region
 }
 
 module "prometheus" {
